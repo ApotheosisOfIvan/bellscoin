@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 # Copyright (c) 2026-present The Bells Core developers
 # Distributed under the MIT software license, see the accompanying
 # file COPYING or https://opensource.org/license/mit/.
@@ -59,6 +58,15 @@ class LinearizeTest(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("Premature end of block data", result.stderr)
         self.assertFalse(self.output.exists())
+
+    def test_missing_next_file(self):
+        # The first block can be copied, but the hash list requires a second.
+        hashes = [GENESIS_HASH, "1" * 64]
+        (self.root / "hashlist.txt").write_text("\n".join(hashes) + "\n", encoding="ascii")
+        result = self.export("c0c0c0c0")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("Premature end of block data", result.stderr)
+        self.assertEqual(self.output.read_bytes(), self.record)
 
     def test_wrong_genesis(self):
         result = self.export("c0c0c0c0", f"genesis={'0' * 64}\n")
