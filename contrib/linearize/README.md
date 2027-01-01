@@ -26,6 +26,14 @@ JSON-RPC server. Running `bellsd` or `bells-qt -server` will be sufficient.
 
     $ ./linearize-data.py linearize.cfg
 
+`genesis` and `netmagic` default to Bells mainnet. Testnet shares the mainnet
+genesis block but needs `netmagic=c3c3c3c3`. For regtest, set both values.
+See [example-linearize.cfg](example-linearize.cfg) for the network settings.
+
+The script exits with a nonzero status if the hash list lacks the configured
+genesis block or if it runs out of block files before copying all listed blocks.
+In the latter case, the output may be incomplete.
+
 Required configuration file settings:
 * `output_file`: The file that will contain the final blockchain.
       or
