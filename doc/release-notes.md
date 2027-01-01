@@ -41,6 +41,14 @@ What to test
   and address allocation as well as balances.
 - On regtest, try receiving, signing and sending with both post-quantum
   address types, including PSBTs. Check the GUI's backup and restore messages.
+- On Receive, create requests labeled Alpha (2 BEL), Bravo (11 BEL) and
+  Charlie (7 BEL). Sort by label from A to Z and select Bravo. Sort by
+  requested amount from lowest to highest. Check whether Bravo stays
+  selected when it moves.
+- In Transactions, use a test wallet with amounts above and below
+  3.00000001 BEL. Enter 3.00000001 in Min amount, then switch the display
+  unit from BEL to mBEL. Check whether the minimum changes to 3000.00001
+  and the same transactions remain visible.
 
 Include the version, operating system, network and steps to reproduce in
 [bug reports](https://github.com/BellsChain/bellscoin/issues). Follow the
