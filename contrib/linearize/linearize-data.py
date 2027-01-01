@@ -204,12 +204,13 @@ class BlockDataCopier:
                 print("Input file " + fname)
                 try:
                     self.inF = open(fname, "rb")
-                except IOError:
-                    print("Premature end of block data")
-                    return
+                except IOError as e:
+                    sys.exit(f"Premature end of block data: {e}")
 
             inhdr = self.read_xored(self.inF, 8)
-            if (not inhdr or (inhdr[0] == "\0")):
+            # The magic scan rewinds seven bytes after a mismatch. Only do
+            # that for a full header so the scan always moves forward.
+            if len(inhdr) < 8:
                 self.inF.close()
                 self.inF = None
                 self.inFn = self.inFn + 1
@@ -287,9 +288,9 @@ if __name__ == '__main__':
     settings['rev_hash_bytes'] = settings['rev_hash_bytes'].lower()
 
     if 'netmagic' not in settings:
-        settings['netmagic'] = 'f9beb4d9'
+        settings['netmagic'] = 'c0c0c0c0'
     if 'genesis' not in settings:
-        settings['genesis'] = '000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f'
+        settings['genesis'] = 'e5be24df57c43a82d15c2f06bda961296948f8f8eb48501bed1efb929afe0698'
     if 'input' not in settings:
         settings['input'] = 'input'
     if 'hashlist' not in settings:
@@ -321,6 +322,5 @@ if __name__ == '__main__':
 
     # Block hash map won't be byte-reversed. Neither should the genesis hash.
     if settings['genesis'] not in blkmap:
-        print("Genesis block not found in hashlist")
-    else:
-        BlockDataCopier(settings, blkindex, blkmap).run()
+        sys.exit("Genesis block not found in hashlist")
+    BlockDataCopier(settings, blkindex, blkmap).run()
